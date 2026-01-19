@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Courses</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            padding: 40px;
+        }
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        ul {
+            margin-top: 20px;
+        }
+        li {
+            background: #667eea;
+            color: #fff;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>My Enrolled Courses</h2>
+        <form method="post">
+            <input name="student_id" placeholder="Enter Student ID" required>
+            <button>View Courses</button>
+        </form>
+
+        {% if error %}
+            <p style="color:red">{{ error }}</p>
+        {% endif %}
+
+        <ul>
+            {% for c in courses %}
+                <li>{{ c.course_id }} - {{ c.course_name }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
+
+

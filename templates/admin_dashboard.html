@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 95%;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            animation: fadeIn 0.7s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        h3 {
+            margin-top: 40px;
+            margin-bottom: 15px;
+            color: #444;
+            border-left: 5px solid #667eea;
+            padding-left: 10px;
+        }
+
+        .top-links {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .top-links a {
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: bold;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .add-btn {
+            background: #28a745;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+        }
+
+        .top-links a:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fdfdfd;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        th {
+            background: #667eea;
+            color: #fff;
+            padding: 12px;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f1f3ff;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 768px) {
+            table {
+                font-size: 13px;
+            }
+            .top-links {
+                flex-direction: column;
+                align-items: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Admin Dashboard</h2>
+
+    <div class="top-links">
+        <a href="/admin/add-course" class="add-btn">➕ Add Course</a>
+        <a href="/admin/logout" class="logout-btn">🚪 Logout</a>
+    </div>
+
+    <h3>👨‍🎓 Students</h3>
+    <table>
+        <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s._id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.email }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>📘 Courses</h3>
+    <table>
+        <tr>
+            <th>Course ID</th>
+            <th>Course Name</th>
+            <th>Duration</th>
+            <th>Fees</th>
+        </tr>
+        {% for c in courses %}
+        <tr>
+            <td>{{ c._id }}</td>
+            <td>{{ c.course_name }}</td>
+            <td>{{ c.duration }}</td>
+            <td>₹{{ c.fees }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>📝 Enrollments</h3>
+    <table>
+        <tr>
+            <th>Student ID</th>
+            <th>Course ID</th>
+            <th>Enroll Date</th>
+        </tr>
+        {% for e in enrollments %}
+        <tr>
+            <td>{{ e.student_id }}</td>
+            <td>{{ e.course_id }}</td>
+            <td>{{ e.enroll_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>
