@@ -1,58 +1,89 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Course Portal</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourseSphere</title>
     <style>
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(120deg, #667eea, #764ba2);
-            height: 100vh;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6366f1, #a78bfa);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #0f172a;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #fff;
+            padding: 20px;
         }
-        .card {
-            background: #ffffff;
-            color: #333;
-            padding: 40px;
-            border-radius: 12px;
-            width: 420px;
+        .hero {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+            padding: 3.5rem 2.8rem;
+            max-width: 520px;
             text-align: center;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
         }
-        h1 {
-            margin-bottom: 25px;
+        .logo {
+            font-size: 3.4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #6366f1, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
         }
-        a {
+        .tagline {
+            font-size: 1.25rem;
+            color: #475569;
+            margin-bottom: 2.5rem;
+        }
+        .btn {
             display: block;
+            padding: 1.1rem;
+            margin: 0.9rem 0;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
             text-decoration: none;
-            background: #667eea;
-            color: #fff;
-            padding: 12px;
-            margin: 12px 0;
-            border-radius: 6px;
-            font-weight: bold;
-            transition: 0.3s;
+            color: white;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            box-shadow: 0 6px 18px rgba(99,102,241,0.3);
+            transition: all 0.25s;
         }
-        a:hover {
-            background: #764ba2;
-            transform: scale(1.05);
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(99,102,241,0.45);
+        }
+        .admin-section {
+            margin-top: 2.5rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .admin-btn {
+            background: linear-gradient(90deg, #64748b, #475569);
+        }
+        .admin-btn:hover {
+            background: linear-gradient(90deg, #475569, #334155);
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>Student Course Portal</h1>
-        <a href="/student/register">Student Registration</a>
-        <a href="/courses">View Courses</a>
-        <a href="/my-courses">My Courses</a>
-        
-        <hr>
 
-        <a href="/admin/login">Admin Login</a>
+<div class="hero">
+    <div class="logo">CourseSphere</div>
+    <div class="tagline">Learn new skills • Track progress • Grow faster</div>
+
+    <a href="/student/register" class="btn">Register as Student</a>
+    <a href="/courses" class="btn">Browse Courses</a>
+    <a href="/my-courses" class="btn">My Courses</a>
+
+    <div class="admin-section">
+        <div style="color:#64748b; font-weight:500; margin-bottom:1rem;">Administrator Area</div>
+        <a href="/admin/login" class="btn admin-btn">Admin Login</a>
     </div>
+</div>
+
 </body>
 </html>
-

@@ -1,142 +1,99 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
     <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
-        }
-
         body {
             margin: 0;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: system-ui, sans-serif;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: #e2e8f0;
             min-height: 100vh;
-            padding: 20px;
+            padding: 30px 20px;
         }
-
         .container {
-            width: 95%;
-            margin: auto;
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 18px;
-            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
-            animation: fadeIn 0.7s ease-in-out;
+            max-width: 1200px;
+            margin: 0 auto;
         }
-
-        h2 {
+        h1 {
+            color: white;
             text-align: center;
-            margin-bottom: 25px;
-            color: #333;
+            margin-bottom: 2rem;
         }
-
-        h3 {
-            margin-top: 40px;
-            margin-bottom: 15px;
-            color: #444;
-            border-left: 5px solid #667eea;
-            padding-left: 10px;
-        }
-
-        .top-links {
+        .top-buttons {
             display: flex;
             justify-content: flex-end;
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
         }
-
-        .top-links a {
+        .btn {
+            padding: 0.8rem 1.6rem;
+            border-radius: 10px;
+            font-weight: 600;
             text-decoration: none;
-            padding: 10px 16px;
-            border-radius: 8px;
-            color: #fff;
-            font-weight: bold;
-            transition: transform 0.2s, opacity 0.2s;
+            color: white;
+            transition: all 0.2s;
         }
-
-        .add-btn {
-            background: #28a745;
+        .btn-add {
+            background: #10b981;
         }
-
-        .logout-btn {
-            background: #dc3545;
+        .btn-logout {
+            background: #ef4444;
         }
-
-        .top-links a:hover {
-            transform: scale(1.05);
+        .btn:hover {
             opacity: 0.9;
+            transform: translateY(-1px);
         }
-
+        h2 {
+            color: #cbd5e1;
+            margin: 2.5rem 0 1rem;
+            border-left: 4px solid #6366f1;
+            padding-left: 1rem;
+        }
         table {
             width: 100%;
             border-collapse: collapse;
-            background: #fdfdfd;
+            background: rgba(30,41,59,0.7);
             border-radius: 12px;
             overflow: hidden;
-            margin-bottom: 20px;
+            margin-bottom: 2rem;
         }
-
+        th, td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+        }
         th {
-            background: #667eea;
-            color: #fff;
-            padding: 12px;
-            font-size: 15px;
-            text-transform: uppercase;
+            background: rgba(99,102,241,0.25);
+            color: white;
         }
-
-        td {
-            padding: 12px;
+        tr:nth-child(even) {
+            background: rgba(255,255,255,0.04);
+        }
+        .back {
+            display: block;
             text-align: center;
-            border-bottom: 1px solid #ddd;
-            font-size: 14px;
-        }
-
-        tr:hover {
-            background: #f1f3ff;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media(max-width: 768px) {
-            table {
-                font-size: 13px;
-            }
-            .top-links {
-                flex-direction: column;
-                align-items: flex-end;
-            }
+            margin-top: 2.5rem;
+            color: #6366f1;
+            font-weight: 600;
+            text-decoration: none;
         }
     </style>
 </head>
-
 <body>
 
 <div class="container">
+    <h1>Admin Dashboard</h1>
 
-    <h2>Admin Dashboard</h2>
-
-    <div class="top-links">
-        <a href="/admin/add-course" class="add-btn">➕ Add Course</a>
-        <a href="/admin/logout" class="logout-btn">🚪 Logout</a>
+    <div class="top-buttons">
+        <a href="/admin/add-course" class="btn btn-add">+ Add Course</a>
+        <a href="/admin/logout" class="btn btn-logout">Logout</a>
     </div>
 
-    <h3>👨‍🎓 Students</h3>
+    <h2>Students</h2>
     <table>
-        <tr>
-            <th>Student ID</th>
-            <th>Name</th>
-            <th>Email</th>
-        </tr>
+        <tr><th>Student ID</th><th>Name</th><th>Email</th></tr>
         {% for s in students %}
         <tr>
             <td>{{ s._id }}</td>
@@ -146,14 +103,9 @@
         {% endfor %}
     </table>
 
-    <h3>📘 Courses</h3>
+    <h2>Courses</h2>
     <table>
-        <tr>
-            <th>Course ID</th>
-            <th>Course Name</th>
-            <th>Duration</th>
-            <th>Fees</th>
-        </tr>
+        <tr><th>Course ID</th><th>Name</th><th>Duration</th><th>Fees</th></tr>
         {% for c in courses %}
         <tr>
             <td>{{ c._id }}</td>
@@ -164,13 +116,9 @@
         {% endfor %}
     </table>
 
-    <h3>📝 Enrollments</h3>
+    <h2>Enrollments</h2>
     <table>
-        <tr>
-            <th>Student ID</th>
-            <th>Course ID</th>
-            <th>Enroll Date</th>
-        </tr>
+        <tr><th>Student ID</th><th>Course ID</th><th>Enroll Date</th></tr>
         {% for e in enrollments %}
         <tr>
             <td>{{ e.student_id }}</td>
@@ -180,6 +128,7 @@
         {% endfor %}
     </table>
 
+    <a href="/" class="back">← Back to Home</a>
 </div>
 
 </body>

@@ -1,54 +1,111 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Add Course</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Course – Admin</title>
     <style>
         body {
-            font-family: Arial;
-            background: linear-gradient(120deg, #667eea, #764ba2);
-            height: 100vh;
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6366f1, #a78bfa);
+            font-family: system-ui, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
-        .box {
-            background: #fff;
-            padding: 35px;
-            width: 380px;
-            border-radius: 10px;
-            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
-        }
-        h2 {
-            text-align: center;
-        }
-        input, button {
+        .form-box {
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.35);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+            padding: 2.8rem 2.4rem;
             width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 5px;
-            border: 1px solid #ccc;
+            max-width: 460px;
+        }
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 2rem;
+        }
+        label {
+            display: block;
+            margin: 1.3rem 0 0.5rem;
+            font-weight: 600;
+            color: #334155;
+        }
+        input {
+            width: 93%;
+            padding: 0.95rem 1.2rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+        input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
         }
         button {
-            background: #667eea;
-            color: #fff;
-            font-weight: bold;
+            margin-top: 1.8rem;
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            color: white;
             border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
         }
         button:hover {
-            background: #764ba2;
+            opacity: 0.92;
+        }
+        .error {
+            color: #ef4444;
+            text-align: center;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 1.6rem;
+            color: #6366f1;
+            font-weight: 600;
+            text-decoration: none;
         }
     </style>
 </head>
 <body>
-    <div class="box">
-        <h2>Add Course (Admin)</h2>
-        <form method="post">
-            <input name="course_id" placeholder="Course ID" required>
-            <input name="course_name" placeholder="Course Name" required>
-            <input name="duration" placeholder="Duration" required>
-            <input name="fees" placeholder="Fees" required>
-            <button>Add Course</button>
-        </form>
-    </div>
+
+<div class="form-box">
+    <h1>Add New Course</h1>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        <label>Course ID</label>
+        <input type="text" name="course_id" required>
+
+        <label>Course Name</label>
+        <input type="text" name="course_name" required>
+
+        <label>Duration</label>
+        <input type="text" name="duration" required placeholder="e.g. 3 months">
+
+        <label>Fees (₹)</label>
+        <input type="number" name="fees" required>
+
+        <button type="submit">Add Course</button>
+    </form>
+
+    <a href="/admin/dashboard" class="back">← Back to Dashboard</a>
+</div>
+
 </body>
 </html>
