@@ -14,6 +14,7 @@ A web application built with Flask for managing online course registrations. Stu
 - Secure login to admin dashboard
 - Add new courses (ID, name, duration, fees)
 - View all students, courses, and enrollments
+- Delete students, courses, and enrollments
 
 ## Tech Stack
 
@@ -58,7 +59,7 @@ A web application built with Flask for managing online course registrations. Stu
 
 ### Admin Workflow:
 - Login with username: `admin`, password: `admin123`
-- Access dashboard to add courses and view data.
+- Access dashboard to add courses, view data, and delete records.
 
 ## Project Structure
 

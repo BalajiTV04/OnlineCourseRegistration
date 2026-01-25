@@ -13,3 +13,7 @@ def add_course_service(course_id, course_name, duration, fees):
 
 def get_all_courses_service():
     return list(courses_collection.find())
+
+
+def delete_course_service(course_id):
+    courses_collection.delete_one({"_id": course_id})

@@ -4,18 +4,21 @@ from database import courses_collection
 from services.student_services import (
     add_student_service,
     get_student_service,
-    get_all_students_service
+    get_all_students_service,
+    delete_student_service
 )
 
 from services.course_services import (
     add_course_service,
-    get_all_courses_service
+    get_all_courses_service,
+    delete_course_service
 )
 
 from services.enrollment_services import (
     enroll_course_service,
     get_enrolled_courses_service,
-    get_all_enrollments_service
+    get_all_enrollments_service,
+    delete_enrollment_service
 )
 
 app = Flask(__name__)
@@ -148,6 +151,31 @@ def admin_add_course():
 
     return render_template("admin_add_course.html")
 
+@app.route("/admin/delete-student/<student_id>", methods=["POST"])
+def admin_delete_student(student_id):
+    if not session.get("admin"):
+        return redirect(url_for("admin_login"))
+
+    delete_student_service(student_id)
+    return redirect(url_for("admin_dashboard"))
+
+@app.route("/admin/delete-course/<course_id>", methods=["POST"])
+def admin_delete_course(course_id):
+    if not session.get("admin"):
+        return redirect(url_for("admin_login"))
+
+    delete_course_service(course_id)
+    return redirect(url_for("admin_dashboard"))
+
+@app.route("/admin/delete-enrollment", methods=["POST"])
+def admin_delete_enrollment():
+    if not session.get("admin"):
+        return redirect(url_for("admin_login"))
+
+    student_id = request.form.get("student_id")
+    course_id = request.form.get("course_id")
+    delete_enrollment_service(student_id, course_id)
+    return redirect(url_for("admin_dashboard"))
 
 @app.route("/admin/logout")
 def admin_logout():

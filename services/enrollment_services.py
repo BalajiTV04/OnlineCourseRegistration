@@ -31,3 +31,7 @@ def get_enrolled_courses_service(student_id):
 
 def get_all_enrollments_service():
     return list(enrollment_collection.find())
+
+
+def delete_enrollment_service(student_id, course_id):
+    enrollment_collection.delete_one({"student_id": student_id, "course_id": course_id})
